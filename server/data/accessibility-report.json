@@ -1,0 +1,114 @@
+{
+  "score": 78,
+  "wcag_breakdown": {
+    "A": 90,
+    "AA": 75,
+    "AAA": 60
+  },
+  "issues": [
+    {
+      "id": "ISSUE_1",
+      "type": "Color Contrast",
+      "severity": "high",
+      "wcag": "1.4.3",
+      "wcag_level": "AA",
+      "affected_elements": 12,
+      "user_impact": "visual",
+      "business_risk": "ux_friction",
+      "fix": "Increase contrast ratio to at least 4.5:1 for normal text."
+    },
+    {
+      "id": "ISSUE_2",
+      "type": "ARIA",
+      "severity": "critical",
+      "wcag": "4.1.2",
+      "wcag_level": "A",
+      "affected_elements": 8,
+      "user_impact": "screen_reader",
+      "business_risk": "conversion_blocker",
+      "fix": "Ensure name, role, and value are exposed for custom controls."
+    },
+    {
+      "id": "ISSUE_3",
+      "type": "Keyboard",
+      "severity": "high",
+      "wcag": "2.1.1",
+      "wcag_level": "A",
+      "affected_elements": 5,
+      "user_impact": "keyboard",
+      "business_risk": "conversion_blocker",
+      "fix": "Make all interactive elements reachable and operable via keyboard."
+    },
+    {
+      "id": "ISSUE_4",
+      "type": "Semantic HTML",
+      "severity": "medium",
+      "wcag": "1.3.1",
+      "wcag_level": "A",
+      "affected_elements": 20,
+      "user_impact": "screen_reader",
+      "business_risk": "ux_friction",
+      "fix": "Use landmark regions and proper heading hierarchy."
+    },
+    {
+      "id": "ISSUE_5",
+      "type": "Color Contrast",
+      "severity": "medium",
+      "wcag": "1.4.6",
+      "wcag_level": "AAA",
+      "affected_elements": 6,
+      "user_impact": "visual",
+      "business_risk": "minor",
+      "fix": "For AAA, increase contrast to 7:1 for normal text where feasible."
+    },
+    {
+      "id": "ISSUE_6",
+      "type": "ARIA",
+      "severity": "low",
+      "wcag": "4.1.3",
+      "wcag_level": "AA",
+      "affected_elements": 3,
+      "user_impact": "minor",
+      "business_risk": "minor",
+      "fix": "Add status messages for dynamic content updates where appropriate."
+    },
+    {
+      "id": "ISSUE_7",
+      "type": "Keyboard",
+      "severity": "critical",
+      "wcag": "2.1.2",
+      "wcag_level": "A",
+      "affected_elements": 4,
+      "user_impact": "keyboard",
+      "business_risk": "ux_friction",
+      "fix": "Remove keyboard traps; ensure focus can move away from every component."
+    },
+    {
+      "id": "ISSUE_8",
+      "type": "Semantic HTML",
+      "severity": "low",
+      "wcag": "2.4.4",
+      "wcag_level": "A",
+      "affected_elements": 15,
+      "user_impact": "minor",
+      "business_risk": "ux_friction",
+      "fix": "Make link purpose clear from link text or context."
+    }
+  ],
+  "history": [
+    { "date": "2026-01-15", "issues": 145, "weighted_score": 62 },
+    { "date": "2026-02-01", "issues": 132, "weighted_score": 65 },
+    { "date": "2026-02-15", "issues": 118, "weighted_score": 68 },
+    { "date": "2026-03-01", "issues": 120, "weighted_score": 70 },
+    { "date": "2026-03-10", "issues": 90, "weighted_score": 74 },
+    { "date": "2026-03-25", "issues": 78, "weighted_score": 78 },
+    { "date": "2026-04-05", "issues": 65, "weighted_score": 82 }
+  ],
+  "heatmap_zones": [
+    { "id": "nav", "label": "Header / Nav", "row": 0, "col": 0, "colSpan": 2, "severity": "medium", "issue_type": "Keyboard" },
+    { "id": "hero", "label": "Hero", "row": 1, "col": 0, "colSpan": 2, "severity": "low", "issue_type": "Semantic HTML" },
+    { "id": "sidebar", "label": "Sidebar", "row": 2, "col": 0, "colSpan": 1, "severity": "high", "issue_type": "Color Contrast" },
+    { "id": "main", "label": "Main content", "row": 2, "col": 1, "colSpan": 1, "severity": "critical", "issue_type": "ARIA" },
+    { "id": "footer", "label": "Footer", "row": 3, "col": 0, "colSpan": 2, "severity": "medium", "issue_type": "ARIA" }
+  ]
+}
