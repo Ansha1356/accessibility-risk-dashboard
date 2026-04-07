@@ -1,9 +1,13 @@
+import { FILTER_BAR_INSIGHT } from '../utils/sectionInsights.js';
+import RichText from './RichText.jsx';
+
 const SEVERITY_OPTIONS = ['all', 'critical', 'high', 'medium', 'low'];
 const WCAG_OPTIONS = ['all', 'A', 'AA', 'AAA'];
 
 export default function FilterBar({ severityFilter, wcagFilter, onSeverityChange, onWcagChange }) {
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-slate-800 bg-slate-900/60 p-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-3 rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-sm font-medium text-slate-300">Filters</p>
       <div className="flex flex-wrap items-center gap-4">
         <label className="flex items-center gap-2 text-sm text-slate-400">
@@ -37,6 +41,10 @@ export default function FilterBar({ severityFilter, wcagFilter, onSeverityChange
           </select>
         </label>
       </div>
+      </div>
+      <p className="text-xs leading-relaxed text-slate-500">
+        <RichText>{FILTER_BAR_INSIGHT}</RichText>
+      </p>
     </div>
   );
 }

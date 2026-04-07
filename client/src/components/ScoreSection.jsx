@@ -6,6 +6,9 @@ import {
   Legend,
   Tooltip,
 } from 'recharts';
+import { SCORE_SECTION_INSIGHT } from '../utils/sectionInsights.js';
+import RichText from './RichText.jsx';
+import SectionInsight from './SectionInsight.jsx';
 
 const COLORS = {
   A: '#34d399',
@@ -42,6 +45,13 @@ export default function ScoreSection({ score, wcagBreakdown }) {
       className="rounded-2xl border border-slate-800 bg-slate-900/80 p-6 shadow-lg shadow-black/20"
       aria-labelledby="compliance-score-heading"
     >
+      <SectionInsight title={SCORE_SECTION_INSIGHT.title} className="mb-6">
+        {SCORE_SECTION_INSIGHT.body.map((p) => (
+          <p key={p}>
+            <RichText>{p}</RichText>
+          </p>
+        ))}
+      </SectionInsight>
       <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-center gap-6">
           <div

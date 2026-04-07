@@ -1,0 +1,128 @@
+{
+  "formula": "(severity_weight × 0.5) + (user_impact × 0.3) + (business_risk × 0.2)",
+  "scenarios": [
+    {
+      "id": "baseline_three_issues",
+      "description": "Alt text vs keyboard vs contrast — composite ordering",
+      "expected_order_ids": ["1", "3", "2"],
+      "expected_scores": {
+        "1": 4.0,
+        "2": 1.8,
+        "3": 3.0
+      },
+      "cases": [
+        {
+          "id": "1",
+          "type": "Missing alt text",
+          "severity": "critical",
+          "user_impact": "screen_reader",
+          "business_risk": "conversion_blocker",
+          "wcag": "1.1.1",
+          "wcag_level": "A",
+          "affected_elements": 1,
+          "fix": "Provide descriptive alt text for informative images."
+        },
+        {
+          "id": "2",
+          "type": "Low contrast",
+          "severity": "medium",
+          "user_impact": "visual",
+          "business_risk": "minor",
+          "wcag": "1.4.3",
+          "wcag_level": "AA",
+          "affected_elements": 5,
+          "fix": "Increase contrast to meet minimum ratio."
+        },
+        {
+          "id": "3",
+          "type": "Keyboard trap",
+          "severity": "high",
+          "user_impact": "keyboard",
+          "business_risk": "ux_friction",
+          "wcag": "2.1.2",
+          "wcag_level": "A",
+          "affected_elements": 2,
+          "fix": "Ensure focus is not trapped in custom widgets."
+        }
+      ]
+    },
+    {
+      "id": "impact_can_outrank_higher_severity",
+      "description": "Medium + max impact/risk beats high + minimal impact/risk (ranking is not severity-only)",
+      "expected_order_ids": ["a", "b"],
+      "expected_scores": {
+        "a": 3.0,
+        "b": 2.0
+      },
+      "cases": [
+        {
+          "id": "a",
+          "type": "Landmark / heading order",
+          "severity": "medium",
+          "user_impact": "screen_reader",
+          "business_risk": "conversion_blocker",
+          "wcag": "1.3.1",
+          "wcag_level": "A",
+          "affected_elements": 4,
+          "fix": "Expose structure with landmarks and headings."
+        },
+        {
+          "id": "b",
+          "type": "Decorative image misuse",
+          "severity": "high",
+          "user_impact": "minor",
+          "business_risk": "minor",
+          "wcag": "1.1.1",
+          "wcag_level": "A",
+          "affected_elements": 1,
+          "fix": "Mark purely decorative images appropriately."
+        }
+      ]
+    },
+    {
+      "id": "keyboard_and_ux_vs_visual_minor",
+      "description": "Keyboard + ux_friction edges out visual + minor at same severity tier",
+      "expected_order_ids": ["x", "y", "z"],
+      "expected_scores": {
+        "x": 3.0,
+        "y": 2.3,
+        "z": 2.0
+      },
+      "cases": [
+        {
+          "id": "x",
+          "type": "Focus order",
+          "severity": "high",
+          "user_impact": "keyboard",
+          "business_risk": "ux_friction",
+          "wcag": "2.4.3",
+          "wcag_level": "A",
+          "affected_elements": 3,
+          "fix": "Preserve logical focus order in dynamic UI."
+        },
+        {
+          "id": "y",
+          "type": "Link underline",
+          "severity": "high",
+          "user_impact": "visual",
+          "business_risk": "minor",
+          "wcag": "1.4.1",
+          "wcag_level": "A",
+          "affected_elements": 10,
+          "fix": "Ensure links distinguishable without relying on color alone."
+        },
+        {
+          "id": "z",
+          "type": "Redundant announcement",
+          "severity": "high",
+          "user_impact": "minor",
+          "business_risk": "minor",
+          "wcag": "4.1.2",
+          "wcag_level": "A",
+          "affected_elements": 2,
+          "fix": "Avoid duplicate live region announcements."
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,8 @@
 import { useState } from 'react';
 import { heatmapSeverityClass } from '../utils/severityStyles';
+import { HEATMAP_INSIGHT } from '../utils/sectionInsights.js';
+import RichText from './RichText.jsx';
+import SectionInsight from './SectionInsight.jsx';
 
 function ZoneTile({ zone, hovered, setHovered }) {
   const isHovered = hovered === zone.id;
@@ -40,7 +43,14 @@ export default function PageHeatmap({ zones }) {
       <h2 id="heatmap-heading" className="mb-1 text-lg font-semibold text-white">
         Page-level heatmap
       </h2>
-      <p className="mb-4 text-sm text-slate-500">Simulated layout — hover regions for issue details</p>
+      <p className="text-sm text-slate-500">Simulated layout — hover regions for issue details</p>
+      <SectionInsight title={HEATMAP_INSIGHT.title} className="mt-3 mb-4">
+        {HEATMAP_INSIGHT.body.map((p) => (
+          <p key={p}>
+            <RichText>{p}</RichText>
+          </p>
+        ))}
+      </SectionInsight>
       <div
         className="relative flex-1 rounded-xl border border-slate-800 bg-slate-950 p-3"
         role="img"

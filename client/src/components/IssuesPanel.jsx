@@ -1,4 +1,8 @@
 import { severityBadgeClass } from '../utils/severityStyles';
+import { ISSUES_PANEL_INSIGHT } from '../utils/sectionInsights.js';
+import PriorityBreakdown from './PriorityBreakdown.jsx';
+import RichText from './RichText.jsx';
+import SectionInsight from './SectionInsight.jsx';
 
 function wcagRefString(issue) {
   const level = issue.wcag_level || 'AA';
@@ -11,9 +15,16 @@ export default function IssuesPanel({ issues }) {
       className="flex min-h-[420px] flex-col rounded-2xl border border-slate-800 bg-slate-900/80 p-5 shadow-lg"
       aria-labelledby="issues-panel-heading"
     >
-      <h2 id="issues-panel-heading" className="mb-4 text-lg font-semibold text-white">
+      <h2 id="issues-panel-heading" className="mb-2 text-lg font-semibold text-white">
         Critical issues
       </h2>
+      <SectionInsight title={ISSUES_PANEL_INSIGHT.title} className="mb-4">
+        {ISSUES_PANEL_INSIGHT.body.map((p) => (
+          <p key={p}>
+            <RichText>{p}</RichText>
+          </p>
+        ))}
+      </SectionInsight>
       <p className="mb-3 text-sm text-slate-500">
         {issues.length} issue{issues.length === 1 ? '' : 's'} match filters · sorted by priority score
       </p>
@@ -44,6 +55,7 @@ export default function IssuesPanel({ issues }) {
                 <dd className="font-mono font-medium text-sky-400">{issue.priority_score}</dd>
               </div>
             </dl>
+            <PriorityBreakdown breakdown={issue.priority_breakdown} />
             <p className="mt-3 border-t border-slate-800 pt-3 text-sm leading-relaxed text-slate-400">
               <span className="font-medium text-slate-500">Fix: </span>
               {issue.fix}

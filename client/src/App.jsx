@@ -5,7 +5,9 @@ import PageHeatmap from './components/PageHeatmap.jsx';
 import DebtChart from './components/DebtChart.jsx';
 import FilterBar from './components/FilterBar.jsx';
 import TopPriorityFixes from './components/TopPriorityFixes.jsx';
+import DashboardSummary from './components/DashboardSummary.jsx';
 import { rankIssuesByPriority } from './utils/priorityEngine.js';
+import { buildDashboardSummary } from './utils/dashboardSummary.js';
 
 const API_URL = '/api/accessibility-report';
 
@@ -53,6 +55,18 @@ export default function App() {
 
   const topFive = useMemo(() => rankedAll.slice(0, 5), [rankedAll]);
 
+  const dashboardSummary = useMemo(
+    () =>
+      buildDashboardSummary({
+        score: data?.score,
+        wcagBreakdown: data?.wcag_breakdown,
+        rankedIssues: rankedAll,
+        history: data?.history,
+        heatmapZones: data?.heatmap_zones,
+      }),
+    [data, rankedAll]
+  );
+
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center p-8">
@@ -88,6 +102,8 @@ export default function App() {
 
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-8">
         <ScoreSection score={data.score} wcagBreakdown={data.wcag_breakdown} />
+
+        <DashboardSummary paragraphs={dashboardSummary.paragraphs} />
 
         <FilterBar
           severityFilter={severityFilter}

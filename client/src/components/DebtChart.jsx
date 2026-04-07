@@ -8,6 +8,9 @@ import {
   Legend,
   ResponsiveContainer,
 } from 'recharts';
+import { getDebtTrackerInsights } from '../utils/sectionInsights.js';
+import RichText from './RichText.jsx';
+import SectionInsight from './SectionInsight.jsx';
 
 export default function DebtChart({ history }) {
   const data = (history || []).map((h) => ({
@@ -15,6 +18,8 @@ export default function DebtChart({ history }) {
     issues: h.issues,
     weighted_score: h.weighted_score ?? Math.max(0, 100 - h.issues / 4),
   }));
+
+  const { why, reading, improve, snapshotNote } = getDebtTrackerInsights(history);
 
   return (
     <section
@@ -24,8 +29,37 @@ export default function DebtChart({ history }) {
       <h2 id="debt-chart-heading" className="mb-1 text-lg font-semibold text-white">
         Accessibility debt tracker
       </h2>
-      <p className="mb-6 text-sm text-slate-500">Trend of open issues and severity-weighted health score</p>
-      <div className="h-72 w-full">
+      <p className="text-sm text-slate-500">Trend of open issues and severity-weighted health score</p>
+
+      <p className="mt-3 text-sm text-slate-400">{snapshotNote}</p>
+
+      <div className="mt-4 grid gap-4 lg:grid-cols-3">
+        <SectionInsight title="Why track this">
+          {why.map((p) => (
+            <p key={p}>
+              <RichText>{p}</RichText>
+            </p>
+          ))}
+        </SectionInsight>
+        <SectionInsight title="How to read the chart">
+          {reading.map((p) => (
+            <p key={p}>
+              <RichText>{p}</RichText>
+            </p>
+          ))}
+        </SectionInsight>
+        <SectionInsight title="How this chart can improve">
+          <ul className="list-inside list-disc space-y-2">
+            {improve.map((p) => (
+              <li key={p} className="text-slate-400">
+                <RichText>{p}</RichText>
+              </li>
+            ))}
+          </ul>
+        </SectionInsight>
+      </div>
+
+      <div className="mt-6 h-72 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
