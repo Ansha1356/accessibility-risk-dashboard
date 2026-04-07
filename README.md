@@ -11,6 +11,7 @@ A dashboard that helps developers identify, prioritize, and fix accessibility is
 - **Fix Priority Engine** — Ranks work using **severity**, **user impact**, and **business risk** weights
 - **Page-level heatmap** — Simulated layout with risk overlays and quick context
 - **Accessibility debt tracking** — Trend charts for issue volume and severity-weighted health over time
+- **Narrative guidance** — An **At a glance** summary derived from live report data, plus per-section explanations (score, filters, issue list, heatmap, top fixes, debt tracker) including why metrics matter, how to read charts, and practical remediation tips
 
 ## Tech stack
 
@@ -80,6 +81,24 @@ Issues are ranked with:
 `priority_score = (severity_weight × 0.5) + (user_impact × 0.3) + (business_risk × 0.2)`
 
 Implementation: `client/src/utils/priorityEngine.js`.
+
+Optional evaluation of ranking behavior (fixtures and metrics):
+
+```bash
+cd server
+npm run test:priority
+```
+
+(`node scripts/eval-priority-engine.mjs` is equivalent.) Output is written to `server/data/priority-engine-eval.json`.
+
+## In-app copy (where it lives)
+
+| Area | Purpose | Main files |
+|------|---------|------------|
+| Cross-dashboard summary | Interprets score, WCAG levels, backlog, heatmap hotspot, debt trend | `client/src/utils/dashboardSummary.js`, `client/src/components/DashboardSummary.jsx` |
+| Section callouts | Short “what this shows / how to use it” text per widget | `client/src/utils/sectionInsights.js`, `client/src/components/SectionInsight.jsx`, `RichText.jsx` |
+| Top 5 cards | Why each issue ranks high, scan **Fix** line, extra tactics by issue type | `TopPriorityFixes.jsx` + `explainTopPriorityFix()` in `sectionInsights.js` |
+| Debt chart | Why dual series exists, how to read lines, ideas to strengthen the metric | `DebtChart.jsx` + `getDebtTrackerInsights()` in `sectionInsights.js` |
 
 ## Future improvements
 
